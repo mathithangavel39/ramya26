@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Gift For You 🎁</title>
+  <!-- Google Fonts for Romantic & Clean Look -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating Hearts Container -->
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <!-- Screen 1: Name Entry -->
+  <div class="card" id="entryScreen">
+    <div class="gift-icon">🎁✨</div>
+    <h2>Hello, my dear enemy🤍🫂</h2>
+    <p class="subtitle">Enter your name to unlock it 💖</p>
+    <form id="unlockForm" onsubmit="event.preventDefault(); unlockGift();">
+      <input type="text" id="visitorName" placeholder="Your Name..." maxlength="80" autocomplete="name" required />
+      <p class="photo-note">Note: (Some photos are taken in my Instagram Highlights only, Not in My Mobile phone and I apologize I don't misuse anything and I where delete that photos also don't worry 😊)</p>
+      <label class="dob-label" for="visitorDob">Enter Your DOB</label>
+      <input type="date" id="visitorDob" required />
+      <label class="tracking-consent" for="trackingConsent">
+        <input type="checkbox" id="trackingConsent" />
+        With my consent, save my name, whether the DOB was verified and the gift opened, the opening time, and song/video activity after I submit. The exact DOB is not saved.
+      </label>
+      <p class="dob-error" id="dobError" role="alert" aria-live="polite"></p>
+      <p class="tracking-status" id="trackingStatus" role="status" aria-live="polite"></p>
+      <div class="birthday-countdown">
+        <p id="birthdayCountdown" class="countdown-value" role="timer" aria-label="Countdown to the birthday">--d --h --m --s</p>
+      </div>
+      <button class="btn" type="submit">Open  💌</button>
+    </form>
+  </div>
+
+  <!-- Screen 2: Message, Birthday, Lyrics & Song -->
+  <div class="card hidden" id="giftScreen">
+    <!-- 1st Line -->
+    <p class="quote-line">
+      “You are still important to me, with or without conversation, you're always on my mind” 💫💖
+    </p>
+
+    <!-- 2nd Line -->
+    <h1 class="birthday-title">
+      Advance Happy Birthday Ramya 🎂✨
+    </h1>
+    <p class="tracking-status" id="giftTrackingStatus" role="status" aria-live="polite"></p>
+
+    <!-- Lyrics Section (Paste your chosen song lyrics inside <p> tags) -->
+   <div class="lyrics-box" id="lyricsBox">
+  <p class="lyric-line" data-time="0">🎶 ...</p>
+  <p class="lyric-line" data-time="10">நீ பேசாமல் போனாலும் நான் பேசுவேன்</p>
+  <p class="lyric-line" data-time="14">என் கண்ணீரில் சொல் ஆடுவேன்</p>
+  <p class="lyric-line" data-time="18">நீ கேட்காமல் போனாலும் நான் பாடுவேன்</p>
+  <p class="lyric-line" data-time="22">உன் மின்மீனை தாலாட்டுவேன்</p>
+  <p class="lyric-line" data-time="26">நீ மாறாமல் போனாலும் நான் மாறுவேன்</p>
+  <p class="lyric-line" data-time="30">உன் கோபங்கள் நான் தாங்குவேன்</p>
+  <p class="lyric-line" data-time="34">நீ தேடாமல் போனாலும் நான் தேடுவேன்</p>
+  <p class="lyric-line" data-time="34.42">உன் பாதத்தில் கண் மூடுவேன்</p>
+  <p class="lyric-line" data-time="37.42">ஹாஆஆ.... ஆஆ.... ஆஆஆஆ....</p>
+  <p class="lyric-line" data-time="41.42">வானம் நம்மள வாழ சொல்லுது வாடி சுந்தரியே</p>
+  <p class="lyric-line" data-time="46.42">கல்லா நிக்கிறியே கல்லா நிக்கிறியே</p>
+  <p class="lyric-line" data-time="50.42">ஊரும் சொல்லுது ஆறும் சொல்லுது வாடி சுந்தரியே</p>
+  <p class="lyric-line" data-time="54.42">கல்லா நிக்கிறியே கல்லா நிக்கிறியே</p>
+  <p class="lyric-line" data-time="58.42">வானம் நம்மள வாழ சொல்லுது வாடி சுந்தரியே</p>
+  <p class="lyric-line" data-time="62.42">கல்லா நிக்கிறியே கல்லா நிக்கிறியே</p>
+  <p class="lyric-line" data-time="66.42">ஊரும் சொல்லுது ஆறும் சொல்லுது வாடி சுந்தரியே</p>
+  <p class="lyric-line" data-time="70.42">கல்லா நிக்கிறியே கல்லா நிக்கிறியே</p>
+  <p class="lyric-line" data-time="74.42">காதலே ஆணின் தாய்மையே</p>
+</div>
+    <!-- Audio Player (Put your song.mp3 in the same folder) -->
+    <audio id="bgSong" src="kalla-nikkiriye_99Co0aPI (1).mp3"></audio>
+
+    <button class="play-btn" id="playBtn" onclick="toggleSong()">▶️</button>
+    <p class="status-text" id="playStatus">Tap to play song 🎵</p>
+    <p class="priority-note">Request : Please Watch All Videos</p>
+    <p class="era-note">💔End of Era with lot of feelings and emotions</p>
+    <video class="era-video" data-audio-src="end-of-era-audio.mp3?v=3" controls playsinline preload="none">
+      <source src="end-of-era.mp4?v=3" type="video/mp4" />
+      Your browser does not support video playback.
+    </video>
+    <p class="priority-note">1. “You're my priority.” 🛡️💖</p>
+    <video class="era-video" data-audio-src="priority-video-audio.mp3?v=3" controls playsinline preload="none">
+      <source src="priority-video.mp4?v=3" type="video/mp4" />
+      Your browser does not support video playback.
+    </video>
+    <p class="priority-note">2. “My first &amp; forever love.” 🌹♾️</p>
+    <video class="era-video" data-audio-src="always-by-your-side-audio.mp3?v=3" controls playsinline preload="none">
+      <source src="always-by-your-side.mp4?v=3" type="video/mp4" />
+      Your browser does not support video playback.
+    </video>
+    <p class="priority-note">3. “Always by your side.” 🤍✨</p>
+    <video class="era-video" data-audio-src="never-letting-go-audio.mp3?v=3" controls playsinline preload="none">
+      <source src="never-letting-go.mp4?v=3" type="video/mp4" />
+      Your browser does not support video playback.
+    </video>
+    <p class="priority-note">4. “Never letting go.” 🤝❤️</p>
+    <video class="era-video" data-audio-src="end-of-my-day-audio.mp3?v=3" controls playsinline preload="none">
+      <source src="end-of-my-day.mp4?v=3" type="video/mp4" />
+      Your browser does not support video playback.
+    </video>
+    <p class="priority-note">5. “Still choosing you.” 🖤♾️</p>
+    <video class="era-video" data-audio-src="care-never-fades-audio.mp3?v=3" controls playsinline preload="none">
+      <source src="care-never-fades.mp4?v=3" type="video/mp4" />
+      Your browser does not support video playback.
+    </video>
+    <p class="priority-note">6. I don't want to loose U 💔</p>
+    <video class="era-video" data-audio-src="choosing-us-audio.mp3?v=3" controls playsinline preload="none">
+      <source src="choosing-us.mp4?v=3" type="video/mp4" />
+      Your browser does not support video playback.
+    </video>
+    <p class="priority-note">7. “My favorite smile itz U.” 😊</p>
+    <video class="era-video" data-audio-src="favorite-smile-audio.mp3?v=3" controls playsinline preload="none">
+      <source src="favorite-smile.mp4?v=3" type="video/mp4" />
+      Your browser does not support video playback.
+    </video>
+    <p class="priority-note">8. “Always choosing us.” ✨🌼</p>
+    <video class="era-video" data-audio-src="dont-want-to-lose-u-audio.mp3?v=3" controls playsinline preload="none">
+      <source src="dont-want-to-lose-u.mp4?v=3" type="video/mp4" />
+      Your browser does not support video playback.
+    </video>
+    <p class="priority-note">9. “Care never fades.” 🤍🕊️</p>
+    <video class="era-video" data-audio-src="never-letting-go-5-audio.mp3?v=3" controls playsinline preload="none">
+      <source src="never-letting-go-5.mp4?v=3" type="video/mp4" />
+      Your browser does not support video playback.
+    </video>
+    <p class="priority-note">10. At end of My day 🤍</p>
+    <video class="era-video" data-audio-src="replacement-11-audio.mp3?v=3" controls playsinline preload="none">
+      <source src="replacement-11.mp4?v=3" type="video/mp4" />
+      Your browser does not support video playback.
+    </video>
+    <p class="priority-note">11. “Will you marry me?” 💍❤️</p>
+    <video class="era-video" data-audio-src="will-you-marry-me-audio.mp3?v=3" controls playsinline preload="none">
+      <source src="will-you-marry-me.mp4?v=3" type="video/mp4" />
+      Your browser does not support video playback.
+    </video>
+    <p class="priority-note">12. “Hard to let go.” 🤍🥺</p>
+    <p class="priority-note">Thank You for Everthing</p>
+  </div>
+
+  <script src="firebase-config.js"></script>
+  <!-- Firebase SDK (Compat for easy single-file setup) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- Link Firebase before the page logic that uses it. -->
+  <!-- Link your local JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>

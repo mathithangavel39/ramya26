@@ -1,0 +1,125 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ownsSession(sessionId) {
+      return request.auth != null
+        && get(/databases/$(database)/documents/gift_sessions/$(sessionId)).data.ownerUid == request.auth.uid
+        && get(/databases/$(database)/documents/gift_sessions/$(sessionId)).data.giftOpened == true;
+    }
+
+    match /gift_sessions/{sessionId} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+          "ownerUid", "name", "dobVerified", "giftOpened", "consentGiven",
+          "submittedAt", "openedAt",
+          "lastActivityAt", "songPlayed", "songPlayCount", "lastSongPlayedAt",
+          "videoPlayCount", "videosPlayed", "videosCompleted",
+          "lastVideoPlayedAt", "lastVideoCompletedAt", "watchedAllVideos",
+          "videoCount"
+        ])
+        && request.resource.data.keys().hasAll([
+          "ownerUid", "name", "dobVerified", "giftOpened", "consentGiven",
+          "submittedAt", "openedAt",
+          "lastActivityAt", "songPlayed", "songPlayCount", "lastSongPlayedAt",
+          "videoPlayCount", "videosPlayed", "videosCompleted",
+          "lastVideoPlayedAt", "lastVideoCompletedAt", "watchedAllVideos",
+          "videoCount"
+        ])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.dobVerified == false
+        && request.resource.data.giftOpened == false
+        && request.resource.data.consentGiven == true
+        && request.resource.data.submittedAt == request.time
+        && request.resource.data.openedAt == null
+        && request.resource.data.lastActivityAt == request.time
+        && request.resource.data.songPlayed == false
+        && request.resource.data.songPlayCount == 0
+        && request.resource.data.lastSongPlayedAt == null
+        && request.resource.data.videoPlayCount == 0
+        && request.resource.data.videosPlayed is list
+        && request.resource.data.videosPlayed.size() == 0
+        && request.resource.data.videosCompleted is list
+        && request.resource.data.videosCompleted.size() == 0
+        && request.resource.data.lastVideoPlayedAt == null
+        && request.resource.data.lastVideoCompletedAt == null
+        && request.resource.data.watchedAllVideos == false
+        && request.resource.data.videoCount == 12;
+
+      allow update: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "dobVerified", "giftOpened", "openedAt", "lastActivityAt",
+          "songPlayed", "songPlayCount",
+          "lastSongPlayedAt", "videoPlayCount", "videosPlayed",
+          "videosCompleted", "lastVideoPlayedAt", "lastVideoCompletedAt",
+          "watchedAllVideos"
+        ])
+        && request.resource.data.lastActivityAt == request.time
+        && request.resource.data.dobVerified is bool
+        && request.resource.data.giftOpened is bool
+        && request.resource.data.dobVerified == request.resource.data.giftOpened
+        && (!resource.data.dobVerified || request.resource.data.dobVerified)
+        && (!resource.data.giftOpened || request.resource.data.giftOpened)
+        && (
+          (!request.resource.data.giftOpened && request.resource.data.openedAt == null)
+          || (request.resource.data.giftOpened
+            && request.resource.data.openedAt is timestamp
+            && (resource.data.giftOpened
+              ? request.resource.data.openedAt == resource.data.openedAt
+              : request.resource.data.openedAt == request.time))
+        )
+        && request.resource.data.songPlayed is bool
+        && (!resource.data.songPlayed || request.resource.data.songPlayed)
+        && request.resource.data.songPlayCount is int
+        && request.resource.data.songPlayCount >= resource.data.songPlayCount
+        && request.resource.data.videosPlayed is list
+        && request.resource.data.videosPlayed.size() <= resource.data.videoCount
+        && request.resource.data.videosPlayed.hasAll(resource.data.videosPlayed)
+        && request.resource.data.videoPlayCount is int
+        && request.resource.data.videoPlayCount >= resource.data.videoPlayCount
+        && request.resource.data.videosCompleted is list
+        && request.resource.data.videosCompleted.size() <= resource.data.videoCount
+        && request.resource.data.videosCompleted.hasAll(resource.data.videosCompleted)
+        && request.resource.data.watchedAllVideos is bool
+        && request.resource.data.watchedAllVideos == (request.resource.data.videosCompleted.size() == resource.data.videoCount)
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["lastSongPlayedAt"])
+          || request.resource.data.lastSongPlayedAt == request.time)
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["lastVideoPlayedAt"])
+          || request.resource.data.lastVideoPlayedAt == request.time)
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["lastVideoCompletedAt"])
+          || request.resource.data.lastVideoCompletedAt == request.time);
+
+      allow read, delete: if false;
+
+      match /events/{eventId} {
+        allow create: if ownsSession(sessionId)
+          && request.resource.data.keys().hasOnly([
+            "eventType", "recordedAt", "videoNumber", "caption"
+          ])
+          && request.resource.data.keys().hasAll(["eventType", "recordedAt"])
+          && request.resource.data.recordedAt == request.time
+          && (
+            (request.resource.data.eventType == "song_played"
+              && request.resource.data.keys().hasOnly(["eventType", "recordedAt"]))
+            ||
+            ((request.resource.data.eventType == "video_started"
+                || request.resource.data.eventType == "video_completed")
+              && request.resource.data.keys().hasAll([
+                "videoNumber", "caption"
+              ])
+              && request.resource.data.videoNumber is int
+              && request.resource.data.videoNumber >= 1
+              && request.resource.data.videoNumber <= 12
+              && request.resource.data.caption is string
+              && request.resource.data.caption.size() <= 160)
+          );
+
+        allow read, update, delete: if false;
+      }
+    }
+  }
+}
