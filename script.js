@@ -311,6 +311,25 @@ async function unlockGift() {
   const dobInput = document.getElementById("visitorDob");
   const dobError = document.getElementById("dobError");
   const nameInput = document.getElementById("visitorName").value.trim();
+
+  if (dobInput.value !== "2005-12-26") {
+    dobError.textContent = "Enter the correct date of birth to unlock this gift.";
+    dobError.classList.add("visible");
+    dobInput.setAttribute("aria-invalid", "true");
+    return;
+  }
+
+  dobError.textContent = "";
+  dobError.classList.remove("visible");
+  dobInput.removeAttribute("aria-invalid");
+
+  const isMathi = nameInput.toLocaleLowerCase() === "mathi";
+  if (!isMathi && Date.now() < birthdayTarget) {
+    dobError.textContent = "This gift will open when the countdown ends.";
+    dobError.classList.add("visible");
+    return;
+  }
+
   currentVisitor = nameInput;
   trackingEnabled = document.getElementById("trackingConsent").checked;
 
@@ -342,17 +361,6 @@ async function unlockGift() {
         : "This visit is not being recorded."
     );
   }
-
-  if (dobInput.value !== "2005-12-26") {
-    dobError.textContent = "Enter the correct date of birth to unlock this gift.";
-    dobError.classList.add("visible");
-    dobInput.setAttribute("aria-invalid", "true");
-    return;
-  }
-
-  dobError.textContent = "";
-  dobError.classList.remove("visible");
-  dobInput.removeAttribute("aria-invalid");
 
   completedVideoNumbers.clear();
 
