@@ -325,8 +325,10 @@ async function unlockGift() {
 
   const isMathi = nameInput.toLocaleLowerCase() === "mathi";
   if (!isMathi && Date.now() < birthdayTarget) {
-    dobError.textContent = "This gift will open when the countdown ends.";
+    const message = "This gift will open when the countdown ends.";
+    dobError.textContent = message;
     dobError.classList.add("visible");
+    window.alert(message);
     return;
   }
 
